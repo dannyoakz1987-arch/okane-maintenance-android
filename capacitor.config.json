@@ -1,0 +1,6 @@
+{
+  "appId": "uk.co.okanemaintenance.app",
+  "appName": "Okane Maintenance",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
