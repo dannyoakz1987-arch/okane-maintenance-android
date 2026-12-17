@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okane Maintenance Jobs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #121212;
+            color: #FFFFFF;
+        }
+
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #121212;
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+
+        .header {
+            background: #1E1E1E;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            color: #FF8A00;
+        }
+
+        .location {
+            font-size: 14px;
+            color: #B0B0B0;
+        }
+
+        .search-bar {
+            margin: 15px;
+            padding: 12px;
+            background: #1E1E1E;
+            border-radius: 8px;
+            border: none;
+            color: #FFFFFF;
+            width: calc(100% - 30px);
+            font-size: 16px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 0 15px 15px;
+            overflow-x: auto;
+        }
+
+        .filter-tab {
+            padding: 8px 12px;
+            background: #2C2C2C;
+            border-radius: 20px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .filter-tab.active {
+            background: #FF8A00;
+            color: #121212;
+            font-weight: bold;
+        }
+
+        .job-card {
+            background: #1E1E1E;
+            margin: 10px 15px;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #FF8A00;
+        }
+
+        .job-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .job-info {
+            font-size: 14px;
+            color: #B0B0B0;
+            margin-bottom: 5px;
+        }
+
+        .urgent {
+            color: #F44336;
+            font-weight: bold;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #FF8A00;
+            color: #121212;
+        }
+
+        .btn-secondary {
+            background: #2C2C2C;
+            color: #FFFFFF;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: #1E1E1E;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #2C2C2C;
+        }
+
+        .nav-item {
+            text-align: center;
+            font-size: 12px;
+            color: #B0B0B0;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #FF8A00;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            display: block;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .card {
+            background: #1E1E1E;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #FF8A00;
+        }
+
+        .report-box {
+            background: #2C2C2C;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .report-box label {
+            display: block;
+            margin-bottom: 5px;
+            color: #B0B0B0;
+            font-size: 14px;
+        }
+
+        .report-box input,
+        .report-box textarea {
+            width: 100%;
+            background: #1E1E1E;
+            border: 1px solid #3A3A3A;
+            border-radius: 6px;
+            padding: 10px;
+            color: #FFFFFF;
+            font-size: 14px;
+        }
+
+        .calendar-day {
+            margin: 15px;
+        }
+
+        .calendar-day h3 {
+            color: #FF8A00;
+            margin-bottom: 10px;
+        }
+
+        .calendar-job {
+            background: #1E1E1E;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 3px solid #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active">
+        <div class="header">
+            <div>
+                <h1>Okane Maintenance Jobs</h1>
+                <p class="location">📍 Coventry & Surrounding Areas</p>
+            </div>
+            <div>🔔</div>
+        </div>
+
+        <input type="text" class="search-bar" placeholder="Search jobs...">
+
+        <div class="filter-tabs">
+            <span class="filter-tab active">All</span>
+            <span class="filter-tab">Plumbing</span>
+            <span class="filter-tab">Drains</span>
+            <span class="filter-tab">Handyman</span>
+            <span class="filter-tab">Emergency</span>
+        </div>
+
+        <div class="job-card">
+            <h3>🏠 Washing Machine Plumbing</h3>
+            <p class="job-info">📍 2.4 miles away</p>
+            <p class="job-info">👤 Private Landlord</p>
+            <p class="job-info urgent">⚡ Urgent</p>
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="showPage('job-detail-page')">View Details</button>
+                <button class="btn btn-primary">Send Quote</button>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <h3>🏠 Drain Unblocking</h3>
+            <p class="job-info">📍 3.1 miles away</p>
+            <p class="job-info">👤 Estate Agent</p>
+            <p class="job-info">🕒 Tomorrow</p>
+            <div class="btn-row">
+                <button class="btn btn-secondary">View Details</button>
+                <button class="btn btn-primary">Send Quote</button>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <h3>🏠 General Handyman Repairs</h3>
+            <p class="job-info">📍 4.0 miles away</p>
+            <p class="job-info">👤 Homeowner</p>
+            <p class="job-info">📅 Next Week</p>
+            <div class="btn-row">
+                <button class="btn btn-secondary">View Details</button>
+                <button class="btn btn-primary">Send Quote</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JOB DETAIL PAGE -->
+    <div id="job-detail-page" class="page">
+        <div class="header">
+            <div>
+                <span onclick="showPage('home-page')">← Back</span>
+                <h1>Job Details</h1>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🏠 Washing Machine Plumbing Repair</h2>
+            <p class="job-info">📍 52 Farndale Avenue, Coventry, CV6 4LS</p>
+            <p class="job-info">👤 Private Landlord</p>
+            <p class="job-info">📅 Tomorrow, 14:00</p>
+            <p class="job-info urgent">⚡ Urgent</p>
+            <br>
+            <p>Washing machine not draining. Suspected blocked waste pipe. Tenant reporting water backing up. Need full inspection and repair.</p>
+            <br>
+            <h3>🛠️ Skills Required</h3>
+            <ul style="margin-left: 20px; margin-top: 8px;">
+                <li>Washing machine plumbing</li>
+                <li>Drain unblocking</li>
+                <li>Basic electrical check</li>
+            </ul>
+            <br>
+            <h3>📦 Materials Needed</h3>
+            <ul style="margin-left: 20px; margin-top: 8px;">
+                <li>Drain rods</li>
+                <li>P-trap / waste pipe parts</li>
+                <li>Rubber gloves</li>
+                <li>Inspection report form</li>
+            </ul>
+            <br>
+            <div class="btn-row">
+                <button class="btn btn-primary">Accept Job</button>
+                <button class="btn btn-secondary">Call Customer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CALENDAR PAGE -->
+    <div id="calendar-page" class="page">
+        <div class="header">
+            <div>
+                <h1>Calendar</h1>
+                <p class="location">📅 This Week</p>
+            </div>
+        </div>
+
+        <div class="calendar-day">
+            <h3>Monday</h3>
+            <div class="calendar-job">
+                <p><strong>10:00</strong> Drain Unblocking – 52 Farndale Avenue</p>
+            </div>
+            <div class="calendar-job">
+                <p><strong>14:00</strong> Washing Machine Repair – 12 Church Street</p>
+            </div>
+        </div>
+
+        <div class="calendar-day">
+            <h3>Tuesday</h3>
+            <div class="calendar-job">
+                <p><strong>09:00</strong> Pre-Tenancy Check – 34 Oak Road</p>
+            </div>
+            <div class="calendar-job">
+                <p><strong>13:00</strong> General Handyman – 78 Park Lane</p>
+            </div>
+        </div>
+
+        <div class="calendar-day">
+            <h3>Wednesday</h3>
+            <div class="calendar-job">
+                <p><strong>11:00</strong> Emergency Call-Out – 21 Mill View</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REPORTS PAGE -->
+    <div id="reports-page" class="page">
+        <div class="header">
+            <div>
+                <h1>Report Generator</h1>
+                <p class="location">📄 Create Inspection Reports</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Job Details</h2>
+            <div class="report-box">
+                <label>Job Title</label>
+                <input type="text" value="Washing Machine Plumbing Repair">
+            </div>
+            <div class="report-box">
+                <label>Date</label>
+                <input type="text" value="02/11/2026">
+            </div>
+            <div class="report-box">
+                <label>Engineer Name</label>
+                <input type="text" value="Daniel O'Kane">
+            </div>
+            <div class="report-box">
+                <label>Work Carried Out</label>
+                <textarea rows="4">Inspected waste pipe, removed blockage, tested drainage cycle, confirmed no leaks.</textarea>
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-primary" onclick="generateReport()">Generate PDF Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MESSAGES PAGE -->
+    <div id="messages-page" class="page">
+        <div class="header">
+            <div>
+                <h1>Messages</h1>
+                <p class="location">💬 Customer Chat</p>
+            </div>
+        </div>
+        <div class="card">
+            <h2>💬 New message from Landlord</h2>
+            <p style="color:#B0B0B0;">"Can you attend tomorrow for the washing machine?"</p>
+        </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="profile-page" class="page">
+        <div class="header">
+            <div>
+                <h1>Profile</h1>
+                <p class="location">👤 Daniel O'Kane</p>
+            </div>
+        </div>
+        <div class="card">
+            <h2>🛠️ Okane Maintenance & Property Services</h2>
+            <p style="color:#B0B0B0;">📞 07512293244</p>
+            <p style="color:#B0B0B0;">📍 Coventry & Surrounding Areas</p>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchNav(this,'home-page')">
+            <span class="nav-icon">🏠</span>
+            Home
+        </div>
+        <div class="nav-item" onclick="switchNav(this,'calendar-page')">
+            <span class="nav-icon">📅</span>
+            Calendar
+        </div>
+        <div class="nav-item" onclick="switchNav(this,'reports-page')">
+            <span class="nav-icon">📄</span>
+            Reports
+        </div>
+        <div class="nav-item" onclick="switchNav(this,'messages-page')">
+            <span class="nav-icon">💬</span>
+            Messages
+        </div>
+        <div class="nav-item" onclick="switchNav(this,'profile-page')">
+            <span class="nav-icon">👤</span>
+            Profile
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function showPage(pageId) {
+        const allPages = document.querySelectorAll('.page');
+        allPages.forEach(page => page.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    function switchNav(navItem, pageId) {
+        const allNavItems = document.querySelectorAll('.nav-item');
+        allNavItems.forEach(item => item.classList.remove('active'));
+        navItem.classList.add('active');
+        showPage(pageId);
+    }
+
+    function generateReport() {
+        alert("✅ Inspection Report Generated!");
+    }
+</script>
+
+</body>
+</html>
